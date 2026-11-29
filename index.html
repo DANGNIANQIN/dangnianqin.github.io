@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A股涨停/连板数据集（2021-2026，98,973 条）· 入口</title>
+<meta name="description" content="A股涨停/连板逐日明细数据集 2021-2026：98,973 条 / 1,425 个交易日 / 5,394 只（含退市），字段含连板高度、是否一字板、limit_pct、次日缺口；免费近 40 个交易日全量 CSV 样例。">
+<link rel="canonical" href="https://dangnianqin.github.io/astock-sample-library/">
+<style>
+body{font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif;max-width:760px;margin:0 auto;padding:40px 20px;color:#1f2937;background:#fbfcfb}
+h1{font-size:26px;line-height:1.35;margin:0 0 8px}
+.meta{color:#6b7280;font-size:14px;margin-bottom:28px}
+a{color:#0f766e}
+ul{padding-left:20px}
+code{background:#eef2f1;padding:1px 5px;border-radius:4px;font-size:14px}
+.box{border:1px solid #d7e0dd;border-radius:10px;padding:16px 18px;background:#fff;margin:22px 0}
+</style>
+</head>
+<body>
+<h1>A股涨停 / 连板数据集（2021–2026）</h1>
+<p class="meta">98,973 条 · 1,425 个交易日 · 5,394 只（含退市）· 截至 2026-11-27 收盘，每交易日收盘后自动重建</p>
+
+<p>这份数据的用途是把「涨停 / 连板」从行情软件里的一个标签，变成可以直接 join 的逐日明细：每一行是一只票在一个交易日里触板的事实，以及它前后发生了什么。</p>
+
+<div class="box">
+<strong>先看再买</strong>
+<ul>
+<li><a href="https://dangnianqin.github.io/astock-sample-library/">数据集主页与字段说明</a></li>
+<li><a href="https://dangnianqin.github.io/astock-sample-library/sample/">免费样例（近 40 个交易日全量 CSV，约 2,700 行，无需注册）</a></li>
+<li><a href="https://github.com/DANGNIANQIN/astock-sample-library/releases">Release 免费试读包（含字段说明）</a></li>
+<li><a href="https://dangnianqin.github.io/astock-sample-library/caliber-check.html">口径体检器（用你自己的行情复算涨停价）</a></li>
+</ul>
+</div>
+
+<h2>口径（可复算，不是口头承诺）</h2>
+<ul>
+<li>涨停按<strong>未复权价</strong>与交易所收盘价比较；涨跌停价用 Decimal 半进位（浮点在个别价位会差一分）。</li>
+<li>ST 按日期分段取上限（主板 ST 2026-08-03 起 10%，此前 5%）；历史 ST 用价格证据法反推，不用按当前简称回填的静态字段。</li>
+<li>已知边界写在页面里：东财涨停池默认剔除 ST、本数据集保留；ST 简称有 1–2 日滞后；无盘中封板时间与封单额。</li>
+</ul>
+
+<h2>字段</h2>
+<p><code>code</code> <code>name</code> <code>trade_date</code> <code>close</code> <code>limit_pct</code> <code>streak</code>（连板高度）<code>is_one_word</code> <code>amount</code> <code>turnover</code> <code>next_open_gap</code> <code>next_is_limit</code></p>
+
+<p class="meta">代码 MIT / 免费样例数据 CC BY 4.0。本站为数据与工具，不提供任何投资建议。</p>
+</body>
+</html>
